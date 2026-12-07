@@ -330,6 +330,13 @@ items to the Progress log instead of leaving them cluttering this list.
   work here. Still unresolved as a functional gap; check with Alex or
   the Lesson 7 material separately if it turns out to matter. (flagged
   2026-09-12, parked 2026-09-12)
+- [ ] `Katas/010-Lesson10/Lesson10` (Mars Rover, Lesson 11 test-doubles
+  extension): remove `Rover.TakeInstructions(string)` once the new
+  receiver owns string parsing — the Rover should only accept
+  `CommandType[]` (Primitive Obsession / parsing duplicated in two
+  places). This is the *contract* step of a Parallel Change; first migrate
+  `RoverShould.ReturnCorrectPosition_GivenStringForMovementsInCommand_WhenCheckingCurrentPosition`
+  off the string overload. (flagged 2026-11-21)
 
 ## Progress log
 

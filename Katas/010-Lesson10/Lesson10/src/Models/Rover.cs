@@ -2,7 +2,12 @@ namespace Lesson10.src.Models;
 
 using Enums;
 
-public class Rover(Position startingPosition, Coordinates maximumCoordinates)
+public interface IInstructionProcessor
+{
+    void TakeInstructions(CommandType[]  moves);
+}
+
+public class Rover(Position startingPosition, Coordinates maximumCoordinates) : IInstructionProcessor
 {
     private Position currentPosition = startingPosition;
 
