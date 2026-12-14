@@ -32,4 +32,9 @@ public class StockPortFolioService
        
        this.transactionRepository.AddTransaction(transaction);
     }
+
+    public void PrintPortfolio()
+    {
+       //TODO:  For next lesson
+    }
 }

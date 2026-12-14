@@ -12,8 +12,10 @@ public class PortfolioScenarios
     private const string CrafterMasterLimited = "Crafer Masters Limited";
     private const string XpPractitionersIncorporated = "XP Practitioners Incorporated";
     private static ITransactionRepository transactionRepository = new SpyTransactionRepository();
-    private static IProvideDate dateProvider = Substitute.For<IProvideDate>();
-    private readonly StockPortFolioService stockPortfolioService = new StockPortFolioService(transactionRepository, dateProvider);
+    private static IProvideDate stubDateProvider = Substitute.For<IProvideDate>();
+    private static ISharePriceProvider stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
+    private static IPrinter stubPrinter = Substitute.For<IPrinter>();
+    private readonly StockPortFolioService stockPortfolioService = new StockPortFolioService(transactionRepository, stubDateProvider);
 
     [Fact]
     public void Print_Portfolio_Criteria()
@@ -46,18 +48,18 @@ public class PortfolioScenarios
         this.stockPortfolioService.SellShares(numberOfShares, companyName);
     }
 
-    private void Current_Share_Value_Of(string compaynName, decimal shareValue)
+    private void Current_Share_Value_Of(string companyName, decimal shareValue)
     {
-        throw new NotImplementedException();
-    }
-
-    private void The_Outcome_Should_Be(string expectedOutcome)
-    {
-        throw new NotImplementedException();
+        stubSharePriceProvider.GetSharePrice(companyName).Returns(shareValue);
     }
 
     private void I_Print_The_Portfolio()
     {
-        throw new NotImplementedException();
+        this.stockPortfolioService.PrintPortfolio();
+    }
+
+    private void The_Outcome_Should_Be(string expectedOutcome)
+    {
+        stubPrinter.Received().PrintReport(expectedOutcome);
     }
 }

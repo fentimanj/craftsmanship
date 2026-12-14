@@ -39,7 +39,6 @@ public class StockPortFolioServiceShould
         dateProvider.GetCurrentDate().Returns(transactionDate);
         var stockPorfolioService = new StockPortFolioService(spyTransactionRepository, dateProvider);
         
-        // this.I_Sold_Shares(OldSchoolWaterfallSoftwareLimited, 500, new DateTime(2018, 12, 11));
         stockPorfolioService.SellShares(1000, "Old School Waterfall Software LTD");
         
         var receivedTransactions = spyTransactionRepository.GetAllTransactions();
@@ -50,4 +49,6 @@ public class StockPortFolioServiceShould
         var expectedTransaction = new Transaction(1000, "Old School Waterfall Software LTD", TransactionType.Sell,  transactionDate);
         expectedTransaction.Should().BeEquivalentTo(firstTransaction);
     }
+    
+    
 }
