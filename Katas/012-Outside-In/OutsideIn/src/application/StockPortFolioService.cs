@@ -3,34 +3,32 @@ namespace OutsideIn.src.application;
 using domain;
 using port;
 
-public class StockPortFolioService
+public class StockPortFolioService(
+    ITransactionRepository transactionRepository,
+    IPrinter printer,
+    ISharePriceProvider sharePriceProvider,
+    IProvideDate dateProvider)
 {
-    private readonly ITransactionRepository transactionRepository;
-    private readonly IProvideDate dateProvider;
-
-    public StockPortFolioService(ITransactionRepository transactionRepository, IProvideDate dateProvider)
-    {
-        this.transactionRepository = transactionRepository;
-        this.dateProvider = dateProvider;
-    }
+    private readonly IPrinter stubPrinter = printer;
+    private readonly ISharePriceProvider stubSharePriceProvider = sharePriceProvider;
 
 
     public void BuyShares(int numberOfShares, string companyName)
     {
-        var currentDate = this.dateProvider.GetCurrentDate();
+        var currentDate = dateProvider.GetCurrentDate();
         
         var transaction = new Transaction(numberOfShares, companyName, TransactionType.Buy, currentDate);
         
-        this.transactionRepository.AddTransaction(transaction);
+        transactionRepository.AddTransaction(transaction);
     }
 
     public void SellShares(int numberOfShares, string companyName)
     {
-       var currentDate = this.dateProvider.GetCurrentDate();
+       var currentDate = dateProvider.GetCurrentDate();
        
        var transaction = new Transaction(numberOfShares, companyName, TransactionType.Sell, currentDate);
        
-       this.transactionRepository.AddTransaction(transaction);
+       transactionRepository.AddTransaction(transaction);
     }
 
     public void PrintPortfolio()

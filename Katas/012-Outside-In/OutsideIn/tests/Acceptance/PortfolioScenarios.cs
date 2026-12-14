@@ -11,11 +11,20 @@ public class PortfolioScenarios
     private const string OldSchoolWaterfallSoftwareLimited = "Old School Waterfall Software LTD";
     private const string CrafterMasterLimited = "Crafer Masters Limited";
     private const string XpPractitionersIncorporated = "XP Practitioners Incorporated";
-    private static ITransactionRepository transactionRepository = new SpyTransactionRepository();
-    private static IProvideDate stubDateProvider = Substitute.For<IProvideDate>();
-    private static ISharePriceProvider stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
-    private static IPrinter stubPrinter = Substitute.For<IPrinter>();
-    private readonly StockPortFolioService stockPortfolioService = new StockPortFolioService(transactionRepository, stubDateProvider);
+    private readonly ITransactionRepository transactionRepository = new SpyTransactionRepository();
+    private readonly IProvideDate stubDateProvider = Substitute.For<IProvideDate>();
+    private readonly ISharePriceProvider stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
+    private readonly IPrinter stubPrinter = Substitute.For<IPrinter>();
+    private readonly StockPortFolioService stockPortfolioService;
+
+    public PortfolioScenarios()
+    {
+        this.stockPortfolioService = new StockPortFolioService(
+            this.transactionRepository,
+            this.stubPrinter,
+            this.stubSharePriceProvider,
+            this.stubDateProvider);
+    }
 
     [Fact]
     public void Print_Portfolio_Criteria()

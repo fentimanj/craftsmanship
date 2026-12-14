@@ -1,6 +1,5 @@
 namespace OutsideIn.tests.Unit;
 
-using Acceptance;
 using Doubles;
 using FluentAssertions;
 using NSubstitute;
@@ -14,12 +13,14 @@ public class StockPortFolioServiceShould
     public void StoreTransaction_WhenBuyingShares()
     {
         var spyTransactionRepository = new SpyTransactionRepository();
-        var dateProvider = Substitute.For<IProvideDate>();
+        var stubDateProvider = Substitute.For<IProvideDate>();
         var transactionDate = new DateTime(2026, 12, 14);
-        dateProvider.GetCurrentDate().Returns(transactionDate);
-        var stockPortfolioService = new StockPortFolioService(spyTransactionRepository, dateProvider);
-        
-        stockPortfolioService.BuyShares(1000, "Old School Waterfall Software LTD");
+        stubDateProvider.GetCurrentDate().Returns(transactionDate);
+        var stubPrinter =  Substitute.For<IPrinter>();
+        var stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
+        var stockPortFolioService = new StockPortFolioService(spyTransactionRepository, stubPrinter, stubSharePriceProvider, stubDateProvider);
+
+        stockPortFolioService.BuyShares(1000, "Old School Waterfall Software LTD");
         
         var receivedTransactions = spyTransactionRepository.GetAllTransactions();
         
@@ -34,12 +35,14 @@ public class StockPortFolioServiceShould
     public void StoreTransaction_WhenSellingShares()
     {
         var spyTransactionRepository = new SpyTransactionRepository();
-        var dateProvider = Substitute.For<IProvideDate>();
+        var stubDateProvider = Substitute.For<IProvideDate>();
         var transactionDate = new DateTime(2026, 12, 14);
-        dateProvider.GetCurrentDate().Returns(transactionDate);
-        var stockPorfolioService = new StockPortFolioService(spyTransactionRepository, dateProvider);
+        stubDateProvider.GetCurrentDate().Returns(transactionDate);
+        var stubPrinter =  Substitute.For<IPrinter>();
+        var stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
+        var stockPortFolioService = new StockPortFolioService(spyTransactionRepository, stubPrinter, stubSharePriceProvider, stubDateProvider);
         
-        stockPorfolioService.SellShares(1000, "Old School Waterfall Software LTD");
+        stockPortFolioService.SellShares(1000, "Old School Waterfall Software LTD");
         
         var receivedTransactions = spyTransactionRepository.GetAllTransactions();
         
