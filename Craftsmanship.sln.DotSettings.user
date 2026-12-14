@@ -20,9 +20,15 @@
     &lt;TestId&gt;xUnit::4548DEE4-D96D-4552-84D7-234973B60AB1::net10.0::tests.GameShould&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4ded9441_002D9c84_002D463b_002Db2be_002Dc8151591d6b9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="CommandProcessorShould" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4ded9441_002D9c84_002D463b_002Db2be_002Dc8151591d6b9/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="CommandProcessorShould" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::843D56F6-B557-4BC4-889E-07C18834A28E::net10.0::Lesson10.tests.CommandProcessorShould&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=54338217_002Def8a_002D4cb7_002Db899_002Def9b5115566d/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PortfolioScenarios" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::1576DB89-A9C6-4657-91B8-519808DCF035::net10.0::OutsideIn.tests.Acceptance.PortfolioScenarios&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::1576DB89-A9C6-4657-91B8-519808DCF035::net10.0::OutsideIn.tests.Acceptance.StockPortFolioServiceShould&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9452f744_002D8c3e_002D4b37_002D808f_002D95bbc7d7b34c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="CharacterCopierShould" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;

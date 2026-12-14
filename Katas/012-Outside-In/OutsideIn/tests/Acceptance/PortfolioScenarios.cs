@@ -1,10 +1,17 @@
 namespace OutsideIn.tests.Acceptance;
 
+using FluentAssertions;
+using NSubstitute;
+
 public class PortfolioScenarios
 {
+    
     private const string OldSchoolWaterfallSoftwareLimited = "Old School Waterfall Software LTD";
     private const string CrafterMasterLimited = "Crafer Masters Limited";
     private const string XpPractitionersIncorporated = "XP Practitioners Incorporated";
+    private static ITransactionRepository transactionRepository = new SpyTransactionRepository();
+    private static IProvideDate dateProvider = Substitute.For<IProvideDate>();
+    private readonly StockPortFolioService stockPortfolioService = new StockPortFolioService(transactionRepository, dateProvider);
 
     [Fact]
     public void Print_Portfolio_Criteria()
@@ -49,6 +56,84 @@ public class PortfolioScenarios
 
     private void I_Bought_Shares(string companyName, int numberOfShares, DateTime transactionDate)
     {
-        throw new NotImplementedException();
+        this.stockPortfolioService.BuyShares(numberOfShares, companyName);
     }
 }
+
+internal class StockPortFolioService
+{
+    private readonly ITransactionRepository transactionRepository;
+    private readonly IProvideDate dateProvider;
+
+    public StockPortFolioService(ITransactionRepository transactionRepository, IProvideDate dateProvider)
+    {
+        this.transactionRepository = transactionRepository;
+        this.dateProvider = dateProvider;
+    }
+
+
+    public void BuyShares(int numberOfShares, string companyName)
+    {
+        var currentDate = this.dateProvider.GetCurrentDate();
+        
+        var transaction = new Transaction(numberOfShares, companyName, TransactionType.Buy, currentDate);
+        
+        this.transactionRepository.AddTransaction(transaction);
+    }
+}
+
+public interface IProvideDate
+{
+    DateTime GetCurrentDate();
+}
+
+public class StockPortFolioServiceShould
+{
+    [Fact]
+    public void StoreTransaction_WhenBuyingShares()
+    {
+        var spyTransactionRepository = new SpyTransactionRepository();
+        var dateProvider = Substitute.For<IProvideDate>();
+        var transactionDate = new DateTime(2026, 12, 14);
+        dateProvider.GetCurrentDate().Returns(transactionDate);
+        var stockPortfolioService = new StockPortFolioService(spyTransactionRepository, dateProvider);
+        
+        stockPortfolioService.BuyShares(1000, "Old School Waterfall Software LTD");
+        
+        var receivedTransactions = spyTransactionRepository.GetAllTransactions();
+        
+        receivedTransactions.Count.Should().Be(1);
+        var firstTransaction = receivedTransactions.First();
+        
+        var expectedTransaction = new Transaction(1000, "Old School Waterfall Software LTD", TransactionType.Buy,  transactionDate);
+
+        expectedTransaction.Should().BeEquivalentTo(firstTransaction);
+    }
+}
+
+public enum TransactionType
+{
+    Buy
+}
+
+public class SpyTransactionRepository : ITransactionRepository
+{
+    private readonly List<Transaction> transactions = [];
+
+    public List<Transaction> GetAllTransactions()
+    {
+        return this.transactions.ToList();
+    }
+
+    public void AddTransaction(Transaction transaction)
+    {
+        this.transactions.Add(transaction);
+    }
+}
+
+public interface ITransactionRepository
+{
+    void AddTransaction(Transaction transaction);
+}
+
+public record Transaction (int NumberOfShares, string CompanyName, TransactionType TransactionType, DateTime date);
