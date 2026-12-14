@@ -173,6 +173,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "tests", "Katas\011-Lesson11\CharacterCopier\tests\tests.csproj", "{D34DE6A7-3341-486B-9E23-F61A702A595F}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "012-Outside-In", "012-Outside-In", "{45BDF888-D115-626A-6A16-66FDC01D6FF5}"
+	ProjectSection(SolutionItems) = preProject
+		Katas\outside-in-kata\README.md = Katas\outside-in-kata\README.md
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OutsideIn", "OutsideIn", "{94A435E3-F9BA-3D8B-7D67-F50536D00783}"
 EndProject
