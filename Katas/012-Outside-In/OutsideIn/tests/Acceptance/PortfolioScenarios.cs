@@ -36,6 +36,21 @@ public class PortfolioScenarios
         this.The_Outcome_Should_Be(expectedOutcome);
     }
 
+    private void I_Bought_Shares(string companyName, int numberOfShares, DateTime transactionDate)
+    {
+        this.stockPortfolioService.BuyShares(numberOfShares, companyName);
+    }
+
+    private void I_Sold_Shares(string companyName, int numberOfShares, DateTime transactionDate)
+    {
+        this.stockPortfolioService.SellShares(numberOfShares, companyName);
+    }
+
+    private void Current_Share_Value_Of(string compaynName, decimal shareValue)
+    {
+        throw new NotImplementedException();
+    }
+
     private void The_Outcome_Should_Be(string expectedOutcome)
     {
         throw new NotImplementedException();
@@ -44,20 +59,5 @@ public class PortfolioScenarios
     private void I_Print_The_Portfolio()
     {
         throw new NotImplementedException();
-    }
-
-    private void Current_Share_Value_Of(string compaynName, decimal shareValue)
-    {
-        throw new NotImplementedException();
-    }
-
-    private void I_Sold_Shares(string companyName, int numberOfShares, DateTime transactionDate)
-    {
-        throw new NotImplementedException();
-    }
-
-    private void I_Bought_Shares(string companyName, int numberOfShares, DateTime transactionDate)
-    {
-        this.stockPortfolioService.BuyShares(numberOfShares, companyName);
     }
 }

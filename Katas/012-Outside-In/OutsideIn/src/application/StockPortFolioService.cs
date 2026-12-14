@@ -23,4 +23,13 @@ public class StockPortFolioService
         
         this.transactionRepository.AddTransaction(transaction);
     }
+
+    public void SellShares(int numberOfShares, string companyName)
+    {
+       var currentDate = this.dateProvider.GetCurrentDate();
+       
+       var transaction = new Transaction(numberOfShares, companyName, TransactionType.Sell, currentDate);
+       
+       this.transactionRepository.AddTransaction(transaction);
+    }
 }

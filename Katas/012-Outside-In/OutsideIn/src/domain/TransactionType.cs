@@ -2,5 +2,6 @@ namespace OutsideIn.src.domain;
 
 public enum TransactionType
 {
-    Buy
+    Buy,
+    Sell
 }
