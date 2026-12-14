@@ -29,6 +29,7 @@
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::1576DB89-A9C6-4657-91B8-519808DCF035::net10.0::OutsideIn.tests.Acceptance.PortfolioScenarios&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::1576DB89-A9C6-4657-91B8-519808DCF035::net10.0::OutsideIn.tests.Acceptance.StockPortFolioServiceShould&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::1576DB89-A9C6-4657-91B8-519808DCF035::net10.0::OutsideIn.tests.Unit.StockPortFolioServiceShould&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=9452f744_002D8c3e_002D4b37_002D808f_002D95bbc7d7b34c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="CharacterCopierShould" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;

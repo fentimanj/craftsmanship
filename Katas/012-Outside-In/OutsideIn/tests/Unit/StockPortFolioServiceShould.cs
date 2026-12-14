@@ -1,0 +1,33 @@
+namespace OutsideIn.tests.Unit;
+
+using Acceptance;
+using Doubles;
+using FluentAssertions;
+using NSubstitute;
+using src.application;
+using src.application.port;
+using src.domain;
+
+public class StockPortFolioServiceShould
+{
+    [Fact]
+    public void StoreTransaction_WhenBuyingShares()
+    {
+        var spyTransactionRepository = new SpyTransactionRepository();
+        var dateProvider = Substitute.For<IProvideDate>();
+        var transactionDate = new DateTime(2026, 12, 14);
+        dateProvider.GetCurrentDate().Returns(transactionDate);
+        var stockPortfolioService = new StockPortFolioService(spyTransactionRepository, dateProvider);
+        
+        stockPortfolioService.BuyShares(1000, "Old School Waterfall Software LTD");
+        
+        var receivedTransactions = spyTransactionRepository.GetAllTransactions();
+        
+        receivedTransactions.Count.Should().Be(1);
+        var firstTransaction = receivedTransactions.First();
+        
+        var expectedTransaction = new Transaction(1000, "Old School Waterfall Software LTD", TransactionType.Buy,  transactionDate);
+
+        expectedTransaction.Should().BeEquivalentTo(firstTransaction);
+    }
+}
