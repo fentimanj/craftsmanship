@@ -18,6 +18,6 @@ internal sealed record PortfolioLine(
         var lastOperationString =
             $"{lastOperation.GetTransactionEvent()} {lastOperation.NumberOfShares} on {lastOperation.TransactionDate:dd/MM/yyyy}";
 
-        return $"{this.transactionsByCompanyName.Key} | {totalShares:N0} | ${this.sharePrice:N2} | ${totalCurrentValue:N2} | {lastOperationString}\n";
+        return $"\n{this.transactionsByCompanyName.Key} | {totalShares:N0} | ${this.sharePrice:N2} | ${totalCurrentValue:N2} | {lastOperationString}";
     }
 }

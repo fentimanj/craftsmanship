@@ -22,7 +22,7 @@ internal sealed class Portfolio
 
     public override string ToString()
     {
-        const string headers = "company | shares | current price | current value | last operation\n";
+        const string headers = "company | shares | current price | current value | last operation";
 
         var rawReport = headers;
 

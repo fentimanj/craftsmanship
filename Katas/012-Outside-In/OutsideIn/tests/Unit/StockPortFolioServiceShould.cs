@@ -64,7 +64,7 @@ public class StockPortFolioServiceShould
        
         stockPortFolioService.PrintPortfolio();
         
-        var rawReport = "company | shares | current price | current value | last operation\n";
+        var rawReport = "company | shares | current price | current value | last operation";
         mockPrinter.Received().PrintReport(rawReport);
     }
     
@@ -83,8 +83,8 @@ public class StockPortFolioServiceShould
         stockPortFolioService.BuyShares(500, "Old School Waterfall Software LTD");
         stockPortFolioService.PrintPortfolio();
 
-        var rawTransactions = "company | shares | current price | current value | last operation\n" +
-                              "Old School Waterfall Software LTD | 500 | $5.75 | $2,875.00 | bought 500 on 11/12/2018\n";
+        var rawTransactions = "company | shares | current price | current value | last operation" +
+                              "\nOld School Waterfall Software LTD | 500 | $5.75 | $2,875.00 | bought 500 on 11/12/2018";
         mockPrinter.Received().PrintReport(rawTransactions);
     }
     
@@ -104,8 +104,8 @@ public class StockPortFolioServiceShould
         stockPortFolioService.SellShares(1000, "Old School Waterfall Software LTD");
         stockPortFolioService.PrintPortfolio();
 
-        var rawTransactions = "company | shares | current price | current value | last operation\n" +
-                              "Old School Waterfall Software LTD | 1,000 | $5.75 | $5,750.00 | sold 1000 on 11/12/2018\n";
+        var rawTransactions = "company | shares | current price | current value | last operation" +
+                              "\nOld School Waterfall Software LTD | 1,000 | $5.75 | $5,750.00 | sold 1000 on 11/12/2018";
         mockPrinter.Received().PrintReport(rawTransactions);
     }
     

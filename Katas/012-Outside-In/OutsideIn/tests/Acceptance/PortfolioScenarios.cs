@@ -49,11 +49,13 @@ public class PortfolioScenarios
 
     private void I_Bought_Shares(string companyName, int numberOfShares, DateTime transactionDate)
     {
+        this.stubDateProvider.GetCurrentDate().Returns(transactionDate);
         this.stockPortfolioService.BuyShares(numberOfShares, companyName);
     }
 
     private void I_Sold_Shares(string companyName, int numberOfShares, DateTime transactionDate)
     {
+        this.stubDateProvider.GetCurrentDate().Returns(transactionDate);
         this.stockPortfolioService.SellShares(numberOfShares, companyName);
     }
 
