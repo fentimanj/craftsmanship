@@ -51,10 +51,3 @@ public class StockPortFolioService(
         this.reportingService.PrintReport(portfolio);
     }
 }
-
-public record PortfolioLine(
-    string transactionCompanyName,
-    int transactionNumberOfShares,
-    decimal sharePrice,
-    decimal currentValue,
-    string lastOperation);

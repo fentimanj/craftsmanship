@@ -20,7 +20,7 @@ internal class ReportingService
 
         foreach (var portfolioLine in portfolio)
         {
-            rawReport += $"{portfolioLine.transactionCompanyName} | {portfolioLine.transactionNumberOfShares} | ${portfolioLine.sharePrice:N2} | ${portfolioLine.currentValue:N2} | {portfolioLine.lastOperation}\n";
+            rawReport += portfolioLine.ToString();
         }
         this.printer.PrintReport(rawReport);
     }
