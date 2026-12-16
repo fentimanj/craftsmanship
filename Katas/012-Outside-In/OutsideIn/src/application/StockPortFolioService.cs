@@ -9,9 +9,8 @@ public class StockPortFolioService(
     ISharePriceProvider sharePriceProvider,
     IProvideDate dateProvider)
 {
-    private readonly IPrinter stubPrinter = printer;
     private readonly ISharePriceProvider stubSharePriceProvider = sharePriceProvider;
-
+    private readonly ReportingService reportingService = new ReportingService(printer);
 
     public void BuyShares(int numberOfShares, string companyName)
     {
@@ -34,6 +33,7 @@ public class StockPortFolioService(
     public void PrintPortfolio()
     {
         var headers = "company | shares | current price | current value | last operation\n";
-        printer.PrintReport(headers);
+        
+        this.reportingService.PrintReport(headers);
     }
 }
