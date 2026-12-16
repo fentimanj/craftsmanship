@@ -52,6 +52,21 @@ public class StockPortFolioServiceShould
         var expectedTransaction = new Transaction(1000, "Old School Waterfall Software LTD", TransactionType.Sell,  transactionDate);
         expectedTransaction.Should().BeEquivalentTo(firstTransaction);
     }
+
+    [Fact]
+    public void X()
+    {
+        var spyTransactionRepository = new SpyTransactionRepository();
+        var stubDateProvider = Substitute.For<IProvideDate>();
+        var mockPrinter =  Substitute.For<IPrinter>();
+        var stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
+        var stockPortFolioService = new StockPortFolioService(spyTransactionRepository, mockPrinter, stubSharePriceProvider, stubDateProvider);
+       
+        stockPortFolioService.PrintPortfolio();
+        
+        var rawReport = "company | shares | current price | current value | last operation\n";
+        mockPrinter.Received().PrintReport(rawReport);
+    }
     
     
 }

@@ -33,6 +33,7 @@ public class StockPortFolioService(
 
     public void PrintPortfolio()
     {
-       //TODO:  For next lesson
+        var headers = "company | shares | current price | current value | last operation\n";
+        printer.PrintReport(headers);
     }
 }
