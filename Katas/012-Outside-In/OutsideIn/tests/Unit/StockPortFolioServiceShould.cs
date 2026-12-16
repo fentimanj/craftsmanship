@@ -54,7 +54,7 @@ public class StockPortFolioServiceShould
     }
 
     [Fact]
-    public void X()
+    public void PrintOnlyHead_WhenPrintingPortfolio_GivenNoTransactions()
     {
         var spyTransactionRepository = new SpyTransactionRepository();
         var stubDateProvider = Substitute.For<IProvideDate>();
@@ -66,6 +66,26 @@ public class StockPortFolioServiceShould
         
         var rawReport = "company | shares | current price | current value | last operation\n";
         mockPrinter.Received().PrintReport(rawReport);
+    }
+
+    [Fact]
+    public void PrintHeaderAndOneTransaction_whenPrintingPortfolio_GivenTransactions()
+    {
+        var spyTransactionRepository = new SpyTransactionRepository();
+        var stubDateProvider = Substitute.For<IProvideDate>();
+        var transactionDate = new DateTime(2018, 12, 11);
+        stubDateProvider.GetCurrentDate().Returns(transactionDate);
+        var mockPrinter =  Substitute.For<IPrinter>();
+        var stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
+        stubSharePriceProvider.GetSharePrice("Old School Waterfall Software LTD").Returns(5.75m);
+        var stockPortFolioService = new StockPortFolioService(spyTransactionRepository, mockPrinter, stubSharePriceProvider, stubDateProvider);
+
+        stockPortFolioService.SellShares(500, "Old School Waterfall Software LTD");
+        stockPortFolioService.PrintPortfolio();
+
+        var rawTransactions = "company | shares | current price | current value | last operation\n" +
+                              "Old School Waterfall Software LTD | 500 | $5.75 | $2,875.00 | sold 500 on 11/12/2018\n";
+        mockPrinter.Received().PrintReport(rawTransactions);
     }
     
     
