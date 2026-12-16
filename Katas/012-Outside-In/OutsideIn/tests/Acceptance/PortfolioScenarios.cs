@@ -14,14 +14,14 @@ public class PortfolioScenarios
     private readonly ITransactionRepository transactionRepository = new SpyTransactionRepository();
     private readonly IProvideDate stubDateProvider = Substitute.For<IProvideDate>();
     private readonly ISharePriceProvider stubSharePriceProvider = Substitute.For<ISharePriceProvider>();
-    private readonly IPrinter stubPrinter = Substitute.For<IPrinter>();
+    private readonly IPrinter mockPrinter = Substitute.For<IPrinter>();
     private readonly StockPortFolioService stockPortfolioService;
 
     public PortfolioScenarios()
     {
         this.stockPortfolioService = new StockPortFolioService(
             this.transactionRepository,
-            this.stubPrinter,
+            this.mockPrinter,
             this.stubSharePriceProvider,
             this.stubDateProvider);
     }
@@ -59,7 +59,7 @@ public class PortfolioScenarios
 
     private void Current_Share_Value_Of(string companyName, decimal shareValue)
     {
-        stubSharePriceProvider.GetSharePrice(companyName).Returns(shareValue);
+        this.stubSharePriceProvider.GetSharePrice(companyName).Returns(shareValue);
     }
 
     private void I_Print_The_Portfolio()
@@ -69,6 +69,6 @@ public class PortfolioScenarios
 
     private void The_Outcome_Should_Be(string expectedOutcome)
     {
-        stubPrinter.Received().PrintReport(expectedOutcome);
+        this.mockPrinter.Received().PrintReport(expectedOutcome);
     }
 }
