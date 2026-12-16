@@ -35,27 +35,17 @@ public class StockPortFolioService(
 
         var portfolio = new List<PortfolioLine>();
 
-        var groupedTransactions = allTransactions.GroupBy(transaction => transaction.CompanyName);
+        List<IGrouping<string, Transaction>> groupedTransactions = allTransactions.GroupBy(transaction => transaction.CompanyName).ToList();
 
-
-        foreach (var group in groupedTransactions)
+        var companyNameToSharePrice = new Dictionary<string, decimal>();
+        
+        foreach (var companyName in groupedTransactions.Select(g => g.Key))
         {
-            var companyName = group.Key;
-            var sharePrice = sharePriceProvider.GetSharePrice(companyName);
-            var totalShares = group.Sum(transaction =>
-                transaction.TransactionType == TransactionType.Buy
-                    ? transaction.NumberOfShares
-                    : transaction.NumberOfShares * -1);
-            var totalCurrentValue = totalShares * sharePrice;
-            var lastOperation = group.OrderBy(transaction => transaction.TransactionDate).Last();
-            var lastOperationString =
-                $"{lastOperation.GetTransactionEvent()} {lastOperation.NumberOfShares} on {lastOperation.TransactionDate:dd/MM/yyyy}";
-
-            var portfolioLine = new PortfolioLine(companyName, totalShares, sharePrice, totalCurrentValue,
-                lastOperationString);
-            portfolio.Add(portfolioLine);
+            companyNameToSharePrice[companyName] = sharePriceProvider.GetSharePrice(companyName);
         }
 
-        this.reportingService.PrintReport(portfolio);
+        var newPortfolio = new Portfolio(groupedTransactions, companyNameToSharePrice);
+
+        this.reportingService.PrintReport(newPortfolio);
     }
 }
